@@ -1,0 +1,143 @@
+$bg-btn: #6e87b4;
+$color-btn: adjust-color($bg-btn, $hue: 270deg);
+$font-size-btn: 18px;
+$radius-btn: 8px;
+$w-form: 200px;
+
+body{
+    background-color: aliceblue;
+}
+.form-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+
+@mixin set-size($font-size:16px){
+    font-size: $font-size;
+    padding: $font-size*0.5 $font-size*0.3;
+}
+
+@mixin set-colors($bg:$bg-btn, $text:$color-btn){
+    background-color: $bg;
+    color: $text;
+}
+
+@mixin set-position-input($w) {
+  @if ($w > 578px) {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @else{
+    width: 100%;
+  }
+}
+
+.auth {
+  max-width: $w-form;
+  background-color: adjust-color($bg-btn, $lightness: 40%);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: $radius-btn;
+    @include set-size($font-size-btn);
+  }
+
+  input[type='password'] {
+    border: 1px solid var(--border);
+    outline: none;
+  }
+
+  input[type='password']:focus {
+    border-color: $bg-btn;
+  }
+
+  div {
+    padding-top: 10px;
+    @include set-position-input($w-form);
+
+    @media (max-width: 576px) {
+      $w-form: 576px;
+      @include set-position-input($w-form);
+    }
+  }
+
+  div:first-child {
+    padding-top: 0;
+  }
+
+  &__value {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: $radius-btn;
+    font-size: 16px;
+    outline: none;
+
+    &:focus {
+      border-color: $bg-btn;
+    }
+  }
+
+  &__btn {
+    border: none;
+    border-radius: $radius-btn;
+    font-size: $font-size-btn;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &--login {
+      color: $color-btn;
+      background: $bg-btn;
+      font-weight: 600;
+      @include set-colors();
+
+      &:hover {
+        background: adjust-color($bg-btn, $lightness: 10%);
+      }
+    }
+
+    &--reg {
+      color: adjust-color($bg-btn, $lightness: 20%);
+      background: adjust-color($bg-btn, $blackness: 20%);
+      @include set-colors(lighten($bg-btn, 50%), darken($bg-btn, 10%));
+
+      &:hover {
+        background: adjust-color($bg-btn, $blackness: 10%);
+      }
+    }
+  }
+}
+
+.catalog {
+  min-width: 320px;
+  max-width: 1140px;
+  margin: 50px auto;
+  display: grid;
+
+  .item {
+    min-height: 150px;
+    background: lightcoral;
+    margin: 4px;
+  }
+
+  @for $n from 1 through 4 {
+    &.col-#{$n} {
+      @media (min-width: (1140px / (5 - $n))) {
+        grid-template-columns: repeat($n, (100% / $n));
+        .item{
+            background: lighten(red, $n*10);
+        }
+      }
+    }
+  }
+}
